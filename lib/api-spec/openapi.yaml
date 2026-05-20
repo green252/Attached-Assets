@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Dark War 252 Migration Registry API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: applications
+    description: Migration application operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,84 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /applications:
+    get:
+      operationId: listApplications
+      tags: [applications]
+      summary: List all migration applications (admin only)
+      responses:
+        "200":
+          description: List of applications
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Application"
+
+    post:
+      operationId: submitApplication
+      tags: [applications]
+      summary: Submit or update a migration application
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ApplicationInput"
+      responses:
+        "200":
+          description: Application saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "400":
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /applications/{uid}:
+    get:
+      operationId: getApplication
+      tags: [applications]
+      summary: Get application by UID
+      parameters:
+        - name: uid
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Application found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Application"
+        "404":
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /applications/stats/summary:
+    get:
+      operationId: getApplicationStats
+      tags: [applications]
+      summary: Get summary statistics for admin dashboard
+      responses:
+        "200":
+          description: Stats summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApplicationStats"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +114,115 @@ components:
       required:
         - status
 
+    Application:
+      type: object
+      required:
+        - uid
+        - nickname
+        - currentAlliance
+        - nationality
+        - gender
+        - grade
+        - towerLevel
+        - power
+        - desiredAlliance
+        - appliedAt
+      properties:
+        uid:
+          type: string
+        nickname:
+          type: string
+        currentAlliance:
+          type: string
+        nationality:
+          type: string
+        gender:
+          type: string
+        grade:
+          type: string
+        towerLevel:
+          type: string
+        power:
+          type: number
+        desiredAlliance:
+          type: string
+        appliedAt:
+          type: string
+
+    ApplicationInput:
+      type: object
+      required:
+        - uid
+        - nickname
+        - currentAlliance
+        - nationality
+        - gender
+        - grade
+        - towerLevel
+        - power
+        - desiredAlliance
+      properties:
+        uid:
+          type: string
+        nickname:
+          type: string
+        currentAlliance:
+          type: string
+        nationality:
+          type: string
+        gender:
+          type: string
+        grade:
+          type: string
+        towerLevel:
+          type: string
+        power:
+          type: number
+        desiredAlliance:
+          type: string
+
+    ApplicationStats:
+      type: object
+      required:
+        - total
+        - byGrade
+        - byGender
+        - recentCount
+      properties:
+        total:
+          type: integer
+        byGrade:
+          type: array
+          items:
+            $ref: "#/components/schemas/GradeStat"
+        byGender:
+          type: array
+          items:
+            $ref: "#/components/schemas/GenderStat"
+        recentCount:
+          type: integer
+
+    GradeStat:
+      type: object
+      required: [grade, count]
+      properties:
+        grade:
+          type: string
+        count:
+          type: integer
+
+    GenderStat:
+      type: object
+      required: [gender, count]
+      properties:
+        gender:
+          type: string
+        count:
+          type: integer
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
