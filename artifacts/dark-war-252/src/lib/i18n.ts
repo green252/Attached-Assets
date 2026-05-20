@@ -4,7 +4,7 @@ export type Language = "한국어" | "English" | "日本語" | "中文" | "Tiế
 
 export const translations = {
   "한국어": {
-    title: "Drak war : Survival 252서버",
+    title: "Dark war : Survival 252서버",
     loginBtn: "접속하기",
     formTitle: "252서버 이민 희망 작성 양식",
     formDesc: "252 서버에 오실 예정인 당신을 환영합니다. 이민자 목록을 위한 양식을 작성해주세요.",

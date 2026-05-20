@@ -35,10 +35,10 @@ export default function Login() {
         className="w-full max-w-md relative z-10"
       >
         <div className="text-center mb-10">
-          <h1 className="text-3xl md:text-4xl font-black tracking-tighter text-primary uppercase glow-text">
+          <h1 className="text-3xl md:text-4xl font-black tracking-tighter uppercase gradient-text">
             {t.title}
           </h1>
-          <div className="h-1 w-24 bg-primary mx-auto mt-4" />
+          <div className="h-1 w-24 gradient-bar mx-auto mt-4" />
         </div>
 
         <form onSubmit={handleConnect} className="space-y-6">
@@ -56,7 +56,7 @@ export default function Login() {
           
           <Button 
             type="submit" 
-            className="w-full h-14 text-lg font-bold tracking-widest uppercase bg-primary text-primary-foreground hover:bg-primary/90 transition-all rounded-sm shadow-[0_0_20px_rgba(0,255,102,0.3)] hover:shadow-[0_0_30px_rgba(0,255,102,0.5)]"
+            className="w-full h-14 text-lg font-bold tracking-widest uppercase gradient-btn transition-all rounded-sm"
             data-testid="button-connect"
           >
             {t.loginBtn}
